@@ -43,8 +43,14 @@
   "keywords": [
     "LLM-as-a-judge",
     "code generation evaluation",
-    "Python syntax",
+    "evaluation replay",
+    "Python syntax validity",
+    "execution-based evaluation",
     "Pass@k",
+    "Pass@32",
+    "Pass@128",
+    "judge score sensitivity",
+    "Qwen2.5-7B-Instruct",
     "HumanEval",
     "MBPP"
   ],
@@ -354,6 +360,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <p>Language models are often used to judge generated code without running it. A useful evaluation should reveal substantial changes in the answers it scores. We examine this requirement by repeating an earlier evaluation on 421 coding problems, comparing Qwen-2.5-7B-Instruct with two versions trained using Group Relative Policy Optimization (GRPO). One receives rewards from execution tests (CE-trained), and the other from a strong language-model judge (SLJ-trained). The base model’s syntax-failure rate remains stable, but the trained checkpoints produce invalid Python on 63%–67% of attempts. Despite this change, the strong judge’s Pass@32 scores fall by only about 3 percentage points, from 96.67% to 93.95% for SLJ-trained. Within the later run, allowing more attempts makes the base and trained checkpoints look increasingly similar under the judge. With 128 attempts per question, the judge accepts at least one SLJ-trained answer on 96.44% of problems, compared with 28.27% under execution tests. We recommend reporting the share of answers that pass Python’s syntax check alongside every judge-based score. This check requires no tests or code execution and flags invalid answers that the judge accepts, although it cannot establish functional correctness. Our findings show how a high judge-based score can hide substantial output damage and motivate checking an evaluation’s sensitivity to change. Project page and code: https://curiousorbitnotes.github.io/evorobust-replay-audit/.</p>
     <p>arXiv v1 &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <p>Companion paper: <a href="/pta-cross-scorer-study/">Can We Tell What GRPO Post-Training Added?</a></p>
+  </div>
+  <div class="block" aria-labelledby="search-questions-title">
+    <h2 id="search-questions-title">Can an LLM judge miss invalid Python?</h2>
+    <p>In the replay, 63% to 67% of the trained checkpoints' attempts failed Python's syntax check. For the checkpoint trained with the strong judge, that judge accepted at least one answer on 96.44% of problems at Pass@128. Execution tests scored the same checkpoint's answers at 28.27%.</p>
+    <h3>What should a code-generation evaluation report beside Pass@k?</h3>
+    <p>Report the share of extracted answers that pass Python's syntax check alongside judge-based Pass@k. Use execution tests to check functional correctness. The syntax check can reveal invalid programs that a judge accepts.</p>
   </div>
   <div class="block">
     <div class="eyebrow">The problem</div>
