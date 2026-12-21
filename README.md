@@ -65,6 +65,8 @@ Code is [MIT licensed](LICENSE). Benchmark questions retain their [original lice
 
 ## Citation
 
+[arXiv](https://arxiv.org/abs/2611.01572) ? [Download BibTeX](docs/citation.bib) ? [Download RIS](docs/citation.ris)
+
 <details>
 <summary>Show BibTeX</summary>
 
@@ -76,7 +78,8 @@ Code is [MIT licensed](LICENSE). Benchmark questions retain their [original lice
   eprint        = {2611.01572},
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
-  note          = {Accepted at the NeurIPS 2026 EvoRobust Workshop},
+  doi           = {10.48550/arXiv.2611.01572},
+  note          = {NeurIPS 2026 EvoRobust Workshop},
   url           = {https://arxiv.org/abs/2611.01572}
 }
 ```
