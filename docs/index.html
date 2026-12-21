@@ -41,12 +41,14 @@
   "sameAs": "https://arxiv.org/abs/2611.01572",
   "abstract": "Language models are often used to judge generated code without running it. A useful evaluation should reveal substantial changes in the answers it scores. We examine this requirement by repeating an earlier evaluation on 421 coding problems, comparing Qwen-2.5-7B-Instruct with two versions trained using Group Relative Policy Optimization (GRPO). One receives rewards from execution tests (CE-trained), and the other from a strong language-model judge (SLJ-trained). The base model’s syntax-failure rate remains stable, but the trained checkpoints produce invalid Python on 63%–67% of attempts. Despite this change, the strong judge’s Pass@32 scores fall by only about 3 percentage points, from 96.67% to 93.95% for SLJ-trained. Within the later run, allowing more attempts makes the base and trained checkpoints look increasingly similar under the judge. With 128 attempts per question, the judge accepts at least one SLJ-trained answer on 96.44% of problems, compared with 28.27% under execution tests. We recommend reporting the share of answers that pass Python’s syntax check alongside every judge-based score. This check requires no tests or code execution and flags invalid answers that the judge accepts, although it cannot establish functional correctness. Our findings show how a high judge-based score can hide substantial output damage and motivate checking an evaluation’s sensitivity to change. Project page and code: https://curiousorbitnotes.github.io/evorobust-replay-audit/.",
   "keywords": [
-    "LLM-as-a-judge",
-    "code generation evaluation",
-    "evaluation replay",
+    "LLM-as-a-judge for code generation",
+    "LLM judge vs execution tests",
+    "LLM judge accepts invalid Python",
+    "Pass@k limitations",
     "Python syntax validity",
-    "execution-based evaluation",
-    "Pass@k",
+    "code generation evaluation replay",
+    "HumanEval and MBPP judge reliability",
+    "syntax checks for LLM-generated code",
     "Pass@32",
     "Pass@128",
     "judge score sensitivity",
@@ -308,9 +310,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <p>We re-ran two trained AI coding models. Most of the code they now write is no longer valid Python. The AI judge that grades the code still gave almost the same score: it fell by about three percentage points.</p>
     <div class="author"><strong>Masoud Fetanat</strong> &middot; UNSW Sydney</div>
     <div class="links">
-      <a class="btn primary" href="paper.pdf">
+      <a class="btn primary" href="https://arxiv.org/abs/2611.01572">Read and cite on arXiv</a>
+      <a class="btn" href="paper.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>PDF</a>
-      <a class="btn" href="https://arxiv.org/abs/2611.01572">arXiv</a>
       <a class="btn" href="https://github.com/curiousorbitnotes/evorobust-replay-study" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Code</a>
       <a class="btn" href="citation.bib" download>BibTeX</a>
@@ -556,9 +558,9 @@ YOUR VERDICT (1 or 0):</pre>
 </section>
 
 <section class="panel" id="panel-cite" tabindex="0" role="tabpanel" aria-labelledby="tab-cite" hidden>
-  <h2>Cite this paper</h2>
+  <h2>Preferred citation</h2>
   <p>Masoud Fetanat (2026). <cite>Impossible Code, Barely Changed Score: A Replay Study of Judge-Based Evaluation</cite>. <a href="https://doi.org/10.48550/arXiv.2611.01572">10.48550/arXiv.2611.01572</a>.</p>
-  <p><a href="citation.bib" download>Download BibTeX</a> &middot; <a href="citation.ris" download>Download RIS</a></p>
+  <p><a href="https://arxiv.org/abs/2611.01572">arXiv:2611.01572</a> &middot; <a href="citation.bib" download>Download BibTeX</a> &middot; <a href="citation.ris" download>Download RIS</a></p>
   <pre class="code" id="bibtex">@misc{fetanat2026impossible,
   title         = {Impossible Code, Barely Changed Score: A Replay Study of Judge-Based Evaluation},
   author        = {Fetanat, Masoud},
