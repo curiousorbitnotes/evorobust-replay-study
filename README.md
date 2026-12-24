@@ -19,6 +19,8 @@ Our recommendation is simple: **report the syntax-pass rate alongside judge-base
 
 For setup, data requirements and caveats, see the [reproducibility guide](docs/REPRODUCIBILITY.md).
 
+For your own code-generation evaluation, use the [Pass@k reporting template](https://curiousorbitnotes.github.io/evaluating-llm-judges-for-code/#reporting-table) to compare judge scores, Python syntax validity, and execution tests on the same saved answers.
+
 <p align="center">
   <img src="docs/assets/fig1_replay.png" width="100%" alt="Figure 1. Syntax failures rise between generation runs. As more attempts are allowed, the judge's base-minus-SLJ gap shrinks, while syntax-gated and execution gaps remain larger.">
 </p>
