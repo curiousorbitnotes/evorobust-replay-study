@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this study or repository in your research, please cite the accompanying paper."
+title: "EvoRobust Replay Study"
+type: software
+authors:
+  - family-names: Fetanat
+    given-names: Masoud
+repository-code: https://github.com/curiousorbitnotes/evorobust-replay-study
+url: https://curiousorbitnotes.github.io/evorobust-replay-study/
+preferred-citation:
+  type: article
+  title: "Impossible Code, Barely Changed Score: A Replay Study of Judge-Based Evaluation"
+  authors:
+    - family-names: Fetanat
+      given-names: Masoud
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2611.01572
+  url: https://arxiv.org/abs/2611.01572
